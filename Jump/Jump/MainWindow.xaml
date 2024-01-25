@@ -12,6 +12,7 @@
             <Image Name="balloon" Height="42" Canvas.Left="425" Canvas.Top="188" Width="49"/>
             <Image Name="skydiver" Height="42" Canvas.Left="364" Canvas.Top="10" Width="49" HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <Image Name="parachuteImage" Height="42" Canvas.Left="361" Canvas.Top="12" Width="49" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
         </Canvas>
         <Label Content="Name:" HorizontalAlignment="Left" Height="26" Margin="24,26,0,0" VerticalAlignment="Top" Width="146"/>
         <Label Content="weight:" HorizontalAlignment="Left" Height="26" Margin="24,86,0,0" VerticalAlignment="Top" Width="146"/>
@@ -28,7 +29,8 @@
         <Button Content="Start" Name="startButton" HorizontalAlignment="Left" Height="31" Margin="24,330,0,0" VerticalAlignment="Top" Width="143" Click="startButton_Click" KeyDown="Window_KeyDown"/>
         <Label Content="" Name="speedOmeter" HorizontalAlignment="Left" Height="26" Margin="644,57,0,0" VerticalAlignment="Top" Width="146"/>
         <Label Content="" Name="heightOMeter" HorizontalAlignment="Left" Height="26" Margin="644,26,0,0" VerticalAlignment="Top" Width="146"/>
-
+        <Label Content="Planeet:" HorizontalAlignment="Left" Height="26" Margin="24,376,0,0" VerticalAlignment="Top" Width="146"/>
+        <ComboBox Height="36" Width="147" Name="planeetSelectie" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,407,0,0"/>
 
 
 

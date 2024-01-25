@@ -67,6 +67,10 @@ namespace Jump
             nameBox.Text = maxheight.ToString();
             springer.HeightChange += Springer_HeightChange;
             springer.SpeedChange += Springer_SpeedChange;
+            foreach (Planeet planet in Enum.GetValues(typeof(Planeet)))
+            {
+                planeetSelectie.Items.Add(planet);
+            }
         }
 
         private void Springer_SpeedChange(double obj)
@@ -95,18 +99,51 @@ namespace Jump
                 return;
             }
             var token = cancellationTokenSource.Token;
+            Springer spr = new Springer();
+            spr.Weight = 70;
+            spr.Height = 2000;
+            spr.Open = false;
+                
+            springer.springer = spr;
+            springer.Acceleration = 9.81;
+            if ((Planeet)planeetSelectie.SelectedItem == Planeet.MOON)
+            {
+                springer.Acceleration = 1.625;
+            } 
+            else if ((Planeet)planeetSelectie.SelectedItem == Planeet.MERCURY)
+            {
+                springer.Acceleration = 3.7;
+            } 
+            else if ((Planeet)planeetSelectie.SelectedItem == Planeet.JUPITER)
+            {
+                springer.Acceleration = 24.79;
+            }
+            else if ((Planeet)planeetSelectie.SelectedItem == Planeet.NEPTUNE)
+            {
+                springer.Acceleration = 11.15;
+            }
+            else if ((Planeet)planeetSelectie.SelectedItem == Planeet.MARS)
+            {
+                springer.Acceleration = 3.71;
+            }
+            else if ((Planeet)planeetSelectie.SelectedItem == Planeet.SATURN)
+            {
+                springer.Acceleration = 10.44;
+            }
+            else if ((Planeet)planeetSelectie.SelectedItem == Planeet.URANUS)
+            {
+                springer.Acceleration = 8.69;
+            }
+            else if ((Planeet)planeetSelectie.SelectedItem == Planeet.VENUS)
+            {
+                springer.Acceleration = 8.87;
+            }
+            springer.FormulaTerminalVelocity();
             balloonTask = Task.Run(() =>
             {
                 bool end = true;
                 bool goBack = false;
-                Springer spr = new Springer();
-                spr.Weight = 70;
-                spr.Height = 2000;
-                spr.Open = false;
                 
-                springer.springer = spr;
-                springer.Acceleration = 9.81;
-                springer.FormulaTerminalVelocity();
                 while (!token.IsCancellationRequested) 
                 { 
                     while (end && !goBack)

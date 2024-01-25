@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Global
 {
-    public enum planeet
+    public enum Planeet
     {
         MERCURY, 
         VENUS, 

@@ -35,7 +35,7 @@ namespace Logic
             }
             else if (Speed > TerminalVelocity)
             {
-                Speed = Speed - 3 * (Acceleration * 0.01);
+                Speed = Speed - (Acceleration * 0.01);
             } 
             else
             {

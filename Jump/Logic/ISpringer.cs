@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Global;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,10 +12,11 @@ namespace Logic
         public event Action<bool> ParachuteToLate;
         public event Action<double> HeightChange;
         public event Action<double> SpeedChange;
-        public string Name { get; set; }
-        public int Height { get; set; }
-        public int Weight { get; set; }
-        public DateTime Time { get; set; }
-        public bool Open { get; set; }
+        public Springer springer { get; set;}
+        public int PlayHeight { get; set; }
+        public double Acceleration { get; set; }
+        public double TerminalVelocity { get; }
+        public void Fall();
+        public void FormulaTerminalVelocity();
     }
 }

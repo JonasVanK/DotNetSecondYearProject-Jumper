@@ -1,4 +1,5 @@
 ﻿using Data;
+using Global;
 using Logic;
 using System.ComponentModel;
 using System.Text;
@@ -10,6 +11,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Media.Media3D;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
@@ -28,9 +30,15 @@ namespace Jump
         public Task balloonTask;
         public Task Jumper;
         private readonly SynchronizationContext synchronizationContext;
+        private CancellationTokenSource cancellationTokenSource;
+        private bool ready;
 
         public MainWindow()
         {
+            Idata data = new DataImplementation();
+            springer = new LogicImplementation(data);
+            ready = false;
+            cancellationTokenSource = new CancellationTokenSource();
             synchronizationContext = SynchronizationContext.Current!;
             InitializeComponent();
             string relativePath = "../../../resources/balloon.jpg";
@@ -57,12 +65,28 @@ namespace Jump
             maxWidth = (int)spelContainer.Width - (int)balloon.Width;
             maxheight = (int)spelContainer.Height;
             nameBox.Text = maxheight.ToString();
-            Idata data = new DataImplementation();
-            springer = new LogicImplementation(data);
+            springer.HeightChange += Springer_HeightChange;
+            springer.SpeedChange += Springer_SpeedChange;
+        }
+
+        private void Springer_SpeedChange(double obj)
+        {
+            synchronizationContext.Post((c) => speedOmeter.Content = ("speed: " + obj).ToString(), null);
+        }
+
+        private void Springer_HeightChange(double height)
+        {
+            double visualHeight = (height / springer.springer.Height) * (maxheight - 100);
+            synchronizationContext.Post((c) => heightOMeter.Content = ("height: " + height).ToString(), null);
+            synchronizationContext.Post((c) => Canvas.SetTop(skydiver, visualHeight + 30), null);
+            synchronizationContext.Post((c) => Canvas.SetTop(parachuteImage, visualHeight + 30), null);
+            synchronizationContext.Post((c) => Canvas.SetLeft(skydiver, diverPos), null);
+            synchronizationContext.Post((c) => Canvas.SetLeft(parachuteImage, diverPos), null);
         }
 
         private void startButton_Click(object sender, RoutedEventArgs e)
         {
+            ready = true;
             startButton.IsEnabled = false;
             Canvas.SetLeft(balloon, currentPosition);
             Canvas.SetTop(balloon, 20);
@@ -70,16 +94,24 @@ namespace Jump
             {
                 return;
             }
+            var token = cancellationTokenSource.Token;
             balloonTask = Task.Run(() =>
             {
                 bool end = true;
                 bool goBack = false;
-                while (end) 
+                Springer spr = new Springer();
+                spr.Weight = 70;
+                spr.Height = 2000;
+                spr.Open = false;
+                
+                springer.springer = spr;
+                springer.Acceleration = 9.81;
+                springer.FormulaTerminalVelocity();
+                while (!token.IsCancellationRequested) 
                 { 
                     while (end && !goBack)
                     {
                         currentPosition -= 1;
-                        synchronizationContext.Post((c) => nameBox.Text = weightBox.Text, null);
                         synchronizationContext.Post((c) => Canvas.SetLeft(balloon, currentPosition), null);
                         if (currentPosition < 0)
                         {
@@ -90,7 +122,6 @@ namespace Jump
                     while (end && goBack)
                     {
                         currentPosition += 1;
-                        synchronizationContext.Post((c) => nameBox.Text = weightBox.Text, null);
                         synchronizationContext.Post((c) => Canvas.SetLeft(balloon, currentPosition), null);
                         if (currentPosition > maxWidth - 10)
                         {
@@ -101,15 +132,31 @@ namespace Jump
                 }
                 
 
-            });
+            }, token);
             
         }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
+            if (e.Key == Key.A)
+            {
+                diverPos -= 1;
+            }
+            if (e.Key == Key.D)
+            {
+                diverPos += 1;
+            }
+            if (e.Key == Key.Enter)
+            {
+                hourBox.Text = "hallo";
+                springer.springer.Open = true;
+                springer.FormulaTerminalVelocity();
+                parachuteImage.Visibility = Visibility.Visible;
+                skydiver.Visibility = Visibility.Collapsed;
+            }
             if (e.Key == Key.Space)
             {
-                if (Jumper != null)
+                if (Jumper != null || !ready)
                 {
                     return;
                 }
@@ -119,34 +166,32 @@ namespace Jump
                 Canvas.SetTop(skydiver, 30);
                 skydiver.Visibility = Visibility.Visible;
                 int height = 30;
+                var token = cancellationTokenSource.Token;
                 Jumper = Task.Run(() =>
                 {
-                    
-                    while (maxheight > height)
+                    int count = 0;
+                    while (!token.IsCancellationRequested)
                     {
-                        if (height > maxheight - 150)
-                        {
-                            synchronizationContext.Post((c) => skydiver.Visibility = Visibility.Collapsed, null);
-                            synchronizationContext.Post((c) => parachuteImage.Visibility = Visibility.Visible, null);
-                        }
-                        height += 1;
-                        synchronizationContext.Post((c) => Canvas.SetTop(skydiver, height), null);
-                        synchronizationContext.Post((c) => Canvas.SetTop(parachuteImage, height), null);
-                        synchronizationContext.Post((c) => Canvas.SetLeft(skydiver, diverPos), null);
-                        synchronizationContext.Post((c) => Canvas.SetLeft(parachuteImage, diverPos), null);
+                        count++;
+                        //synchronizationContext.Post((c) => nameBox.Text = count.ToString(), null);
+
+                        springer.Fall();
+                        //if (height > maxheight - 150)
+                        //{
+                        //    synchronizationContext.Post((c) => skydiver.Visibility = Visibility.Collapsed, null);
+                        //    synchronizationContext.Post((c) => parachuteImage.Visibility = Visibility.Visible, null);
+                        //}
+                        //height += 1;
+                        //synchronizationContext.Post((c) => Canvas.SetTop(skydiver, height), null);
+                        //synchronizationContext.Post((c) => Canvas.SetTop(parachuteImage, height), null);
+                        //synchronizationContext.Post((c) => Canvas.SetLeft(skydiver, diverPos), null);
+                        //synchronizationContext.Post((c) => Canvas.SetLeft(parachuteImage, diverPos), null);
                         Thread.Sleep(10);
                     }
 
-                });
+                }, token);
             }
-            if (e.Key == Key.A)
-            {
-                diverPos -= 1;
-            }
-            if (e.Key == Key.D)
-            {
-                diverPos += 1;
-            }
+            
         }
     }
 }

@@ -26,6 +26,8 @@
         <Label Content="Hour:" HorizontalAlignment="Left" Height="26" Margin="24,267,0,0" VerticalAlignment="Top" Width="50"/>
         <Label Content="Minute:" HorizontalAlignment="Left" Height="26" Margin="96,267,0,0" VerticalAlignment="Top" Width="50"/>
         <Button Content="Start" Name="startButton" HorizontalAlignment="Left" Height="31" Margin="24,330,0,0" VerticalAlignment="Top" Width="143" Click="startButton_Click" KeyDown="Window_KeyDown"/>
+        <Label Content="" Name="speedOmeter" HorizontalAlignment="Left" Height="26" Margin="644,57,0,0" VerticalAlignment="Top" Width="146"/>
+        <Label Content="" Name="heightOMeter" HorizontalAlignment="Left" Height="26" Margin="644,26,0,0" VerticalAlignment="Top" Width="146"/>
 
 
 

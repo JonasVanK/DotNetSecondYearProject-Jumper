@@ -13,5 +13,6 @@ namespace Global
         public int Weight { get; set; }
         public DateTime Time { get; set; }
         public bool Open { get; set; }
+        public planeet planeet { get; set; }
     }
 }

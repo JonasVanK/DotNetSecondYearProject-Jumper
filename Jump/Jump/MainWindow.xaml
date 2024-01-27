@@ -5,10 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Jump"
         mc:Ignorable="d"
-        Title="MainWindow" Height="597" Width="800" KeyDown="Window_KeyDown">
+        Title="MainWindow" Height="597" Width="800" KeyDown="Window_KeyDown" Closed="Window_Closed">
     <Grid Name="mainWindow">
         <Canvas HorizontalAlignment="Center" Name="spelContainer" Height="582" VerticalAlignment="Center" Width="800">
-            <Image Name="backgroundImage" Height="578" Width="804" HorizontalAlignment="Left" VerticalAlignment="Top" Canvas.Top="2"/>
             <Image Name="balloon" Height="42" Canvas.Left="425" Canvas.Top="188" Width="49"/>
             <Image Name="skydiver" Height="42" Canvas.Left="364" Canvas.Top="10" Width="49" HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <Image Name="parachuteImage" Height="42" Canvas.Left="361" Canvas.Top="12" Width="49" HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -28,14 +27,15 @@
         <TextBox Name="heightBox" HorizontalAlignment="Left" Height="24" Margin="24,176,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="143"/>
         <Label Content="Hour:" Name="labelHour" HorizontalAlignment="Left" Height="26" Margin="24,267,0,0" VerticalAlignment="Top" Width="50"/>
         <Label Content="Minute:" Name="labelMin" HorizontalAlignment="Left" Height="26" Margin="96,267,0,0" VerticalAlignment="Top" Width="50"/>
-        <Button Content="Start" Name="startButton" HorizontalAlignment="Left" Height="31" Margin="24,330,0,0" VerticalAlignment="Top" Width="143" Click="startButton_Click" KeyDown="Window_KeyDown"/>
+        <Button Content="Start" Name="startButton" HorizontalAlignment="Left" Height="31" Margin="22,420,0,0" VerticalAlignment="Top" Width="143" Click="startButton_Click" KeyDown="Window_KeyDown" RenderTransformOrigin="0.5,0.505"/>
 
-        <Label Content="Planeet:" Name="labelPlaneet" HorizontalAlignment="Left" Height="26" Margin="24,376,0,0" VerticalAlignment="Top" Width="146"/>
-        <ComboBox Height="36" Width="147" Name="planeetSelectie" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,407,0,0"/>
-        <Label Content="" Name="survived" HorizontalAlignment="Center" Height="26" Margin="0,273,0,0" VerticalAlignment="Top" Width="146"/>
+        <Label Content="Planeet:" Name="labelPlaneet" HorizontalAlignment="Left" Height="26" Margin="26,339,0,0" VerticalAlignment="Top" Width="146"/>
+        <ComboBox Height="36" Width="147" Name="planeetSelectie" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,370,0,0"/>
+        <Label Content="" Name="survived" HorizontalAlignment="Center" Height="146" Margin="0,211,0,0" VerticalAlignment="Top" Width="316" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Background="Black" Foreground="White"/>
 
         <ComboBox Height="36" Name="HourBox" Width="50" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,289,0,0"/>
         <ComboBox Height="36" Width="50" Name="MinBox" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="99,289,0,0"/>
+        <Button Content="exit" Name="exit" HorizontalAlignment="Center" Height="31" Margin="0,310,0,0" VerticalAlignment="Top" Width="144" Click="exit_Click"/>
 
 
 

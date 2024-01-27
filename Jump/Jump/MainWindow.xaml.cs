@@ -35,6 +35,7 @@ namespace Jump
 
         public MainWindow()
         {
+            ImageBrush imageBrush = new ImageBrush();
             Idata data = new DataImplementation();
             springer = new LogicImplementation(data);
             ready = false;
@@ -47,10 +48,14 @@ namespace Jump
             string parachute = "../../../resources/parachute.png";
             string fullPath = AppDomain.CurrentDomain.BaseDirectory + relativePath;
             ImageSource image = new BitmapImage(new Uri(fullPath));
+            balloon.Visibility = Visibility.Collapsed;
             balloon.Source = image;
+            imageBrush.ImageSource = image;
+            spelContainer.Background = imageBrush;
             fullPath = AppDomain.CurrentDomain.BaseDirectory + background;
             image = new BitmapImage(new Uri(fullPath));
-            backgroundImage.Source = image;
+            imageBrush.ImageSource = image;
+            spelContainer.Background = imageBrush;
             fullPath = AppDomain.CurrentDomain.BaseDirectory + diver;
             image = new BitmapImage(new Uri(fullPath));
             skydiver.Source = image;
@@ -59,9 +64,9 @@ namespace Jump
             image = new BitmapImage(new Uri(fullPath));
             parachuteImage.Source = image;
             parachuteImage.Visibility = Visibility.Collapsed;
-            backgroundImage.Stretch = Stretch.UniformToFill;
+            survived.Visibility = Visibility.Collapsed;
+            exit.Visibility = Visibility.Collapsed;
             currentPosition = (int)spelContainer.Width;
-
             maxWidth = (int)spelContainer.Width - (int)balloon.Width;
             maxheight = (int)spelContainer.Height;
             nameBox.Text = maxheight.ToString();
@@ -102,6 +107,8 @@ namespace Jump
 
         private void Springer_HitGround()
         {
+            synchronizationContext.Post((c) => survived.Visibility = Visibility.Visible, null);
+            synchronizationContext.Post((c) => exit.Visibility = Visibility.Visible, null);
             cancellationTokenSource.Cancel();
         }
 
@@ -224,6 +231,7 @@ namespace Jump
                 spr.planeet = Planeet.VENUS;
             }
             startButton.Visibility = Visibility.Collapsed;
+            balloon.Visibility = Visibility.Visible;
             nameBox.Visibility = Visibility.Collapsed;
             MinBox.Visibility = Visibility.Collapsed;
             HourBox.Visibility = Visibility.Collapsed;
@@ -335,6 +343,19 @@ namespace Jump
                 springer.WriteToFile();
             }
             
+        }
+
+        private void exit_Click(object sender, RoutedEventArgs e)
+        {
+            cancellationTokenSource.Cancel();
+            springer.Abort();
+            Application.Current.Shutdown();
+        }
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            cancellationTokenSource.Cancel();
+            springer.Abort();
         }
     }
 }

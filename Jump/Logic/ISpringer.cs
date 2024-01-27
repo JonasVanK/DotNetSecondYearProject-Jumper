@@ -22,6 +22,7 @@ namespace Logic
         public double TerminalVelocity { get; }
         public double Density { get; set; }
         public void Fall();
+        public void Abort();
         public void FormulaTerminalVelocity();
         public void AddSpringer();
         public void WriteToFile();

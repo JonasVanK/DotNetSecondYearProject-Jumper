@@ -70,7 +70,7 @@ namespace Logic
                 HitGround?.Invoke();
                 HeightChange?.Invoke((double)springer.Height - CurrentHeight);
                 SpeedChange?.Invoke(Speed);
-                cancelToken.Cancel();
+                Abort();
             } else
             {
                 TimeChange?.Invoke(Time);
@@ -100,7 +100,7 @@ namespace Logic
         {
             if (!springer.Open)
             {
-                TerminalVelocity = Math.Sqrt(2.TopTermalV(springer.Weight,Acceleration) / (Density * 1.8 * 0.30 * 0.8));
+                TerminalVelocity = Math.Sqrt(2.TopTermalV(springer.Weight,Acceleration) / (Density * 0.30 * 0.8));
             }else
             {
                 TerminalVelocity = Math.Sqrt(2.TopTermalV(springer.Weight, Acceleration) / (Density * 100 * 1.5));
@@ -119,6 +119,11 @@ namespace Logic
         public static double Slower(double Speed, double Accelar)
         {
             return Speed - (Accelar * 0.01);
+        }
+
+        public void Abort()
+        {
+            cancelToken.Cancel();
         }
     }
 }

@@ -45,11 +45,13 @@ namespace Logic
             }
             else if (Speed > TerminalVelocity)
             {
-                Speed = Speed - (Acceleration * 0.01);
+                speedCalc operation = new speedCalc(Slower);
+                Speed = operation(Speed, Acceleration);
             } 
             else
             {
-                Speed = Speed + Acceleration * 0.01;
+                speedCalc operation = new speedCalc(Faster);
+                Speed = operation(Speed, Acceleration);
             }
             CurrentHeight += Speed / 100;
             Time = Time.AddMilliseconds(10);
@@ -109,6 +111,14 @@ namespace Logic
         {
             dataLaag.springer = springer;
             dataLaag.WriteJumperToFile();
+        }
+        public static double Faster(double Speed, double Accelar)
+        {
+            return Speed + (Accelar * 0.01);
+        }
+        public static double Slower(double Speed, double Accelar)
+        {
+            return Speed - (Accelar * 0.01);
         }
     }
 }

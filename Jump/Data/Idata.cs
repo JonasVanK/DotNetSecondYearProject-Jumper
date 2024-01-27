@@ -1,5 +1,6 @@
 ﻿using Global;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,8 @@ namespace Data
     public interface Idata
     {
 
-        public List<Record> records { get; set; }
-        public void WriteToFile(Record record);
+        public Springer springer { get; set; }
+        public Task WriteToFile(ConcurrentQueue<Record> que);
+        public void WriteJumperToFile();
     }
 }

@@ -10,4 +10,8 @@
     <ProjectReference Include="..\Global\Global.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="dataJumpers\" />
+  </ItemGroup>
+
 </Project>

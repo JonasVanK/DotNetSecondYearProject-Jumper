@@ -14,23 +14,28 @@
             <Image Name="parachuteImage" Height="42" Canvas.Left="361" Canvas.Top="12" Width="49" HorizontalAlignment="Left" VerticalAlignment="Top"/>
 
         </Canvas>
-        <Label Content="Name:" HorizontalAlignment="Left" Height="26" Margin="24,26,0,0" VerticalAlignment="Top" Width="146"/>
-        <Label Content="weight:" HorizontalAlignment="Left" Height="26" Margin="24,86,0,0" VerticalAlignment="Top" Width="146"/>
-        <Label Content="Height:" HorizontalAlignment="Left" Height="26" Margin="24,150,0,0" VerticalAlignment="Top" Width="146"/>
-        <Label Content="Date:" HorizontalAlignment="Left" Height="26" Margin="24,211,0,0" VerticalAlignment="Top" Width="146"/>
+        <Label Content="" Name="FinalName" HorizontalAlignment="Center" Height="26" Margin="0,13,0,0" VerticalAlignment="Top" Width="780"/>
+        <Label Content="" Name="speedOmeter" HorizontalAlignment="Left" Height="26" Margin="10,39,0,0" VerticalAlignment="Top" Width="178"/>
+        <Label Content="" Name="heightOMeter" HorizontalAlignment="Left" Height="26" Margin="10,26,0,0" VerticalAlignment="Top" Width="178"/>
+        <Label Content="" Name="timestamp" HorizontalAlignment="Left" Height="26" Margin="10,55,0,0" VerticalAlignment="Top" Width="178"/>
+        <Label Content="Name:" Name="labelName" HorizontalAlignment="Left" Height="26" Margin="24,26,0,0" VerticalAlignment="Top" Width="146"/>
+        <Label Content="weight:" Name="labelWeight" HorizontalAlignment="Left" Height="26" Margin="24,86,0,0" VerticalAlignment="Top" Width="146"/>
+        <Label Content="Height:" Name="labelHeight" HorizontalAlignment="Left" Height="26" Margin="24,150,0,0" VerticalAlignment="Top" Width="146"/>
+        <Label Content="Date:" Name="labelDate" HorizontalAlignment="Left" Height="26" Margin="24,211,0,0" VerticalAlignment="Top" Width="146"/>
         <DatePicker Name="dateBox" HorizontalAlignment="Left" Height="25" Margin="24,237,0,0" VerticalAlignment="Top" Width="143"/>
         <TextBox Name="nameBox" HorizontalAlignment="Left" Height="24" Margin="24,52,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="143"/>
         <TextBox Name="weightBox" HorizontalAlignment="Left" Height="24" Margin="24,112,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="143"/>
         <TextBox Name="heightBox" HorizontalAlignment="Left" Height="24" Margin="24,176,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="143"/>
-        <TextBox Name="hourBox" HorizontalAlignment="Left" Height="24" Margin="24,293,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="50"/>
-        <TextBox Name="minuteBox" HorizontalAlignment="Left" Height="24" Margin="96,293,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="50"/>
-        <Label Content="Hour:" HorizontalAlignment="Left" Height="26" Margin="24,267,0,0" VerticalAlignment="Top" Width="50"/>
-        <Label Content="Minute:" HorizontalAlignment="Left" Height="26" Margin="96,267,0,0" VerticalAlignment="Top" Width="50"/>
+        <Label Content="Hour:" Name="labelHour" HorizontalAlignment="Left" Height="26" Margin="24,267,0,0" VerticalAlignment="Top" Width="50"/>
+        <Label Content="Minute:" Name="labelMin" HorizontalAlignment="Left" Height="26" Margin="96,267,0,0" VerticalAlignment="Top" Width="50"/>
         <Button Content="Start" Name="startButton" HorizontalAlignment="Left" Height="31" Margin="24,330,0,0" VerticalAlignment="Top" Width="143" Click="startButton_Click" KeyDown="Window_KeyDown"/>
-        <Label Content="" Name="speedOmeter" HorizontalAlignment="Left" Height="26" Margin="644,57,0,0" VerticalAlignment="Top" Width="146"/>
-        <Label Content="" Name="heightOMeter" HorizontalAlignment="Left" Height="26" Margin="644,26,0,0" VerticalAlignment="Top" Width="146"/>
-        <Label Content="Planeet:" HorizontalAlignment="Left" Height="26" Margin="24,376,0,0" VerticalAlignment="Top" Width="146"/>
+
+        <Label Content="Planeet:" Name="labelPlaneet" HorizontalAlignment="Left" Height="26" Margin="24,376,0,0" VerticalAlignment="Top" Width="146"/>
         <ComboBox Height="36" Width="147" Name="planeetSelectie" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,407,0,0"/>
+        <Label Content="" Name="survived" HorizontalAlignment="Center" Height="26" Margin="0,273,0,0" VerticalAlignment="Top" Width="146"/>
+
+        <ComboBox Height="36" Name="HourBox" Width="50" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24,289,0,0"/>
+        <ComboBox Height="36" Width="50" Name="MinBox" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="99,289,0,0"/>
 
 
 

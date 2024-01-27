@@ -98,10 +98,10 @@ namespace Logic
         {
             if (!springer.Open)
             {
-                TerminalVelocity = Math.Sqrt((2 * springer.Weight * Acceleration) / (Density * 1.8 * 0.30 * 0.8));
+                TerminalVelocity = Math.Sqrt(2.TopTermalV(springer.Weight,Acceleration) / (Density * 1.8 * 0.30 * 0.8));
             }else
             {
-                TerminalVelocity = Math.Sqrt((2 * springer.Weight * Acceleration) / (Density * 100 * 1.5));
+                TerminalVelocity = Math.Sqrt(2.TopTermalV(springer.Weight, Acceleration) / (Density * 100 * 1.5));
             }
             
         }
